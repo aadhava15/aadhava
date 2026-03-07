@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #e0e9ff;
+  --color-brand-200: #c1d3ff;
+  --color-brand-300: #92b1ff;
+  --color-brand-400: #5c84ff;
+  --color-brand-500: #3355ff;
+  --color-brand-600: #1a33ff;
+  --color-brand-700: #0a1aff;
+  --color-brand-800: #0000e6;
+  --color-brand-900: #0000b3;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f8fafc] text-slate-900 font-sans antialiased;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)];
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-500 hover:bg-white hover:text-slate-900 hover:shadow-sm;
+  }
+
+  .sidebar-item.active {
+    @apply bg-white text-indigo-600 font-semibold shadow-sm ring-1 ring-slate-200/50;
+  }
+
+  .card-stat {
+    @apply p-6 rounded-3xl bg-white border border-slate-100 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_4px_6px_-2px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-indigo-700 active:scale-[0.98] transition-all shadow-lg shadow-indigo-200/50;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white/50 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all;
+  }
+}
+
+/* Atmospheric Background Elements */
+.bg-blob {
+  @apply fixed -z-10 rounded-full blur-[120px] opacity-20 pointer-events-none;
+}
+
+.bg-blob-1 {
+  @apply w-[500px] h-[500px] bg-indigo-400 -top-48 -left-24 animate-pulse;
+  animation-duration: 8s;
+}
+
+.bg-blob-2 {
+  @apply w-[400px] h-[400px] bg-emerald-300 bottom-0 -right-24 animate-pulse;
+  animation-duration: 12s;
+}
+
+.bg-blob-3 {
+  @apply w-[300px] h-[300px] bg-amber-200 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10;
+}
